@@ -1,13 +1,6 @@
 # Created with package:mono_repo v6.6.3
 name: Dart CI
-on:
-  push:
-    branches:
-      - master
-      - "4_x"
-  pull_request:
-  schedule:
-    - cron: "0 0 * * 0"
+on: push
 defaults:
   run:
     shell: bash
@@ -18,7 +11,7 @@ permissions: read-all
 jobs:
   job_001:
     name: mono_repo self validate
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -40,8 +33,9 @@ jobs:
       - name: mono_repo self validate
         run: dart pub global run mono_repo generate --validate
   job_002:
-    name: "analyzer_and_format; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example, json_annotation, json_serializable; `dart analyze`"
-    runs-on: ubuntu-latest
+    name: "analyzer_and_format; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example,
+      json_annotation, json_serializable; `dart analyze`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -106,8 +100,10 @@ jobs:
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
   job_003:
-    name: "analyzer_and_format; Dart dev; PKGS: _test_yaml, checked_yaml, example, json_annotation, json_serializable; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
-    runs-on: ubuntu-latest
+    name: "analyzer_and_format; Dart dev; PKGS: _test_yaml, checked_yaml, example,
+      json_annotation, json_serializable; `dart format --output=none --set-exit-if-changed
+      .`, `dart analyze --fatal-infos .`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -183,7 +179,8 @@ jobs:
         run: dart pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: json_serializable
-      - name: "json_serializable; dart format --output=none --set-exit-if-changed ."
+      - name: "json_serializable; dart format --output=none --set-exit-if-changed
+          ."
         run: "dart format --output=none --set-exit-if-changed ."
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
@@ -192,8 +189,9 @@ jobs:
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
   job_004:
-    name: "unit_test; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example, json_serializable; `dart test`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example, json_serializable;
+      `dart test`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -253,8 +251,9 @@ jobs:
       - job_002
       - job_003
   job_005:
-    name: "unit_test; Dart 3.8.0; PKG: json_serializable; `dart test --run-skipped -t presubmit-only test/annotation_version_test.dart`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart 3.8.0; PKG: json_serializable; `dart test --run-skipped
+      -t presubmit-only test/annotation_version_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -279,7 +278,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: json_serializable
       - name: "json_serializable; dart test --run-skipped -t presubmit-only test/annotation_version_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/annotation_version_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/annotation_version_test.dart
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
     needs:
@@ -287,8 +287,9 @@ jobs:
       - job_002
       - job_003
   job_006:
-    name: "unit_test; Dart 3.8.0; PKG: json_serializable; `dart test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart 3.8.0; PKG: json_serializable; `dart test --run-skipped
+      -t presubmit-only test/ensure_build_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -313,7 +314,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: json_serializable
       - name: "json_serializable; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
     needs:
@@ -322,7 +324,7 @@ jobs:
       - job_003
   job_007:
     name: "unit_test; Dart 3.8.0; PKG: json_serializable; `dart test -p chrome`"
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -355,8 +357,9 @@ jobs:
       - job_002
       - job_003
   job_008:
-    name: "unit_test; Dart dev; PKGS: _test_yaml, checked_yaml, example, json_serializable; `dart test`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart dev; PKGS: _test_yaml, checked_yaml, example, json_serializable;
+      `dart test`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -416,8 +419,9 @@ jobs:
       - job_002
       - job_003
   job_009:
-    name: "unit_test; Dart dev; PKG: json_serializable; `dart test --run-skipped -t presubmit-only test/annotation_version_test.dart`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart dev; PKG: json_serializable; `dart test --run-skipped -t
+      presubmit-only test/annotation_version_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -442,7 +446,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: json_serializable
       - name: "json_serializable; dart test --run-skipped -t presubmit-only test/annotation_version_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/annotation_version_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/annotation_version_test.dart
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
     needs:
@@ -450,8 +455,9 @@ jobs:
       - job_002
       - job_003
   job_010:
-    name: "unit_test; Dart dev; PKG: json_serializable; `dart test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
-    runs-on: ubuntu-latest
+    name: "unit_test; Dart dev; PKG: json_serializable; `dart test --run-skipped -t
+      presubmit-only test/ensure_build_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -476,7 +482,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: json_serializable
       - name: "json_serializable; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.json_serializable_pub_upgrade.conclusion == 'success'"
         working-directory: json_serializable
     needs:
@@ -485,7 +492,7 @@ jobs:
       - job_003
   job_011:
     name: "unit_test; Dart dev; PKG: json_serializable; `dart test -p chrome`"
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -518,8 +525,9 @@ jobs:
       - job_002
       - job_003
   job_012:
-    name: "ensure_build; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example; `dart test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
-    runs-on: ubuntu-latest
+    name: "ensure_build; Dart 3.8.0; PKGS: _test_yaml, checked_yaml, example; `dart
+      test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -544,7 +552,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: _test_yaml
       - name: "_test_yaml; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps._test_yaml_pub_upgrade.conclusion == 'success'"
         working-directory: _test_yaml
       - id: checked_yaml_pub_upgrade
@@ -553,7 +562,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: checked_yaml
       - name: "checked_yaml; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.checked_yaml_pub_upgrade.conclusion == 'success'"
         working-directory: checked_yaml
       - id: example_pub_upgrade
@@ -562,7 +572,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: example
       - name: "example; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.example_pub_upgrade.conclusion == 'success'"
         working-directory: example
     needs:
@@ -578,8 +589,9 @@ jobs:
       - job_010
       - job_011
   job_013:
-    name: "ensure_build; Dart dev; PKGS: _test_yaml, checked_yaml, example; `dart test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
-    runs-on: ubuntu-latest
+    name: "ensure_build; Dart dev; PKGS: _test_yaml, checked_yaml, example; `dart
+      test --run-skipped -t presubmit-only test/ensure_build_test.dart`"
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
@@ -604,7 +616,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: _test_yaml
       - name: "_test_yaml; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps._test_yaml_pub_upgrade.conclusion == 'success'"
         working-directory: _test_yaml
       - id: checked_yaml_pub_upgrade
@@ -613,7 +626,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: checked_yaml
       - name: "checked_yaml; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.checked_yaml_pub_upgrade.conclusion == 'success'"
         working-directory: checked_yaml
       - id: example_pub_upgrade
@@ -622,7 +636,8 @@ jobs:
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: example
       - name: "example; dart test --run-skipped -t presubmit-only test/ensure_build_test.dart"
-        run: dart test --run-skipped -t presubmit-only test/ensure_build_test.dart
+        run: dart test --run-skipped -t presubmit-only 
+          test/ensure_build_test.dart
         if: "always() && steps.example_pub_upgrade.conclusion == 'success'"
         working-directory: example
     needs:

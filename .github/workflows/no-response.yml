@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   no-response:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     if: ${{ github.repository_owner == 'google' }}
     steps:
       - uses: actions/stale@5bef64f19d7facfb25b37b414482c7164d639639
